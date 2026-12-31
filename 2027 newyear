@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Risha</title>
+
+  <!-- Google Fonts: Cormorant Garamond (romantic serif) & Plus Jakarta Sans (clean sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            ivory: '#FFFDF9',
+            plum: {
+              DEFAULT: '#4A1E35',
+              dark: '#331223',
+              light: '#6D2E4E'
+            },
+            rosegold: {
+              DEFAULT: '#C89B96',
+              light: '#E6CCC9',
+              dark: '#A3706A'
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              soft: '#F0D78C'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle radial ambient background gradient */
+    body {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(at 10% 15%, rgba(230, 204, 201, 0.35) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(240, 215, 140, 0.25) 0px, transparent 45%),
+        radial-gradient(at 50% 60%, rgba(74, 30, 53, 0.04) 0px, transparent 60%),
+        radial-gradient(at 85% 90%, rgba(200, 155, 150, 0.28) 0px, transparent 50%);
+      color: #331223;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen fixed canvas for sparkles, petals & celebratory fireworks */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Smooth scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle floating heart/sparkle pulse */
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-soft-float {
+      animation: softFloat 4s ease-in-out infinite;
+    }
+
+    /* Polaroid card styling */
+    .polaroid-card {
+      background: #FFFDF9;
+      padding: 0.75rem 0.75rem 1.25rem 0.75rem;
+      border-radius: 1rem;
+      box-shadow: 0 12px 30px -12px rgba(74, 30, 53, 0.14), 0 2px 8px rgba(74, 30, 53, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 22px 45px -12px rgba(74, 30, 53, 0.24), 0 6px 16px rgba(212, 175, 55, 0.18);
+      z-index: 10;
+    }
+
+    /* Lightbox fade */
+    #lightbox {
+      transition: opacity 0.3s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Custom golden gradient text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #4A1E35 0%, #8E445A 55%, #C89B96 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Aspect ratio 9:16 utility for vertical YouTube Short */
+    .aspect-short {
+      aspect-ratio: 9 / 16;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-plum/15 selection:text-plum">
+
+  <!-- Animated Sparkles, Petals & Fireworks Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Header Navigation -->
+  <header class="fixed top-0 inset-x-0 z-30 transition-all duration-300 backdrop-blur-md bg-cream/70 border-b border-rosegold-light/40">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      <a href="#hero" class="font-serif italic text-xl font-semibold text-plum tracking-wide flex items-center gap-2">
+        <span class="text-gold">✦</span> Risha &bull; 2027
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-plum/80">
+        <a href="#letter" class="hover:text-plum transition-colors">My Letter</a>
+        <a href="#memories" class="hover:text-plum transition-colors">Memories</a>
+        <a href="#song" class="hover:text-plum transition-colors">Your Song</a>
+      </nav>
+      <a href="#song" class="text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full bg-plum text-ivory hover:bg-plum-light transition-colors shadow-sm">
+        For You
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 relative">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <!-- Decorative Top Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory/80 border border-gold/40 shadow-sm text-xs sm:text-sm tracking-[0.18em] uppercase text-plum/80 animate-soft-float">
+          <span class="text-gold">✧</span>
+          <span>New Year&rsquo;s Eve &bull; Welcoming 2027</span>
+          <span class="text-gold">✧</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold leading-[1.08] tracking-tight text-gold-gradient">
+          Happy New Year 2027, Risha
+        </h1>
+
+        <!-- Prominent Romantic Subtitle -->
+        <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-plum-light font-medium flex items-center justify-center gap-3 pt-1">
+          <span class="text-rosegold text-xl sm:text-2xl">✦</span>
+          <span>&ldquo;Risha unnai kaananumey&rdquo;</span>
+          <span class="text-rosegold text-xl sm:text-2xl">♥</span>
+        </p>
+
+        <!-- Opening Line -->
+        <p class="text-base sm:text-lg text-plum/75 max-w-xl mx-auto leading-relaxed font-light pt-2">
+          As the clock turns to a brand-new year, my favorite place in the world is still right beside you. Here is to every laugh we shared in 2026 and every beautiful chapter waiting for us in 2027.
+        </p>
+
+        <!-- Call-to-Action Smooth Scroll Button -->
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#letter"
+             class="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-plum text-ivory font-medium text-sm sm:text-base shadow-lg shadow-plum/25 hover:bg-plum-light hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+            <span>Open Your Surprise</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5 text-gold-soft" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Delicate Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-plum/40">
+        <div class="w-px h-10 bg-gradient-to-b from-plum/40 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- 2. HEARTFELT NEW YEAR LETTER SECTION -->
+    <section id="letter" class="py-20 sm:py-28 px-5">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="relative bg-ivory/95 backdrop-blur-sm rounded-3xl p-8 sm:p-12 md:p-14 border border-rosegold-light/70 shadow-[0_24px_60px_-20px_rgba(74,30,53,0.16)]">
+          <!-- Decorative Corner Accents -->
+          <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-gold/50 rounded-tl-xl"></div>
+          <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold/50 rounded-tr-xl"></div>
+          <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-gold/50 rounded-bl-xl"></div>
+          <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-gold/50 rounded-br-xl"></div>
+
+          <div class="text-center mb-8">
+            <span class="text-xs uppercase tracking-[0.25em] text-rosegold-dark font-medium">A Note From My Heart</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-plum mt-2 font-semibold">My Dearest Risha,</h2>
+            <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+          </div>
+
+          <div class="space-y-5 text-plum/85 text-base sm:text-lg leading-relaxed font-light">
+            <p>
+              Looking back at 2026, my heart is overflowing with gratitude. This past year has been one of the happiest years of my life—simply because I got to live it with you.
+            </p>
+            <p>
+              Every little café date across the table from you, every candid laugh, every quiet evening walk, and the way your smile instantly lights up any room turned ordinary days into memories I will treasure forever. You bring so much warmth, grace, and joy into my world without even trying.
+            </p>
+            <p>
+              Thank you for being my partner, my best friend, and my safe place. I am beyond excited for all the adventures, quiet mornings, dreams, and new memories waiting for us in 2027. Wherever this new year takes us, my only wish is to keep holding your hand through all of it.
+            </p>
+            <p class="font-serif italic text-xl sm:text-2xl text-plum pt-4 text-center">
+              &ldquo;Risha unnai kaananumey&rdquo;
+            </p>
+            <div class="pt-4 text-right font-serif text-xl sm:text-2xl text-plum-light">
+              Forever yours,<br />
+              <span class="font-semibold text-plum">Fready ♥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHOTO MEMORIES GALLERY SECTION -->
+    <section id="memories" class="py-20 sm:py-28 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-rosegold-dark font-medium">Our Favorite Gallery</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-plum font-semibold mt-2">Moments That Made My 2026</h2>
+          <p class="text-plum/70 mt-3 font-light text-sm sm:text-base">
+            Tap any photo to open it up close and relive a few of the smiles that made my year unforgettable.
+          </p>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-5"></div>
+        </div>
+
+        <!-- Responsive Polaroid Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+
+          <!-- Photo 1 -->
+          <figure class="polaroid-card reveal sm:-rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1sqLnmGnx0deWsve2_KEHaqonE7pIV7jm&sz=w1000"
+                   alt="Risha holding a sunflower bouquet"
+                   data-caption="Brighter than any sunflower"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Brighter than any sunflower
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2 -->
+          <figure class="polaroid-card reveal sm:rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=14M-GFtLZq_yuDE7h6nyVeUBb1GVw_zug&sz=w1000"
+                   alt="Risha smiling under purple wisteria flowers"
+                   data-caption="Blooming under the wisteria"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Blooming under the wisteria
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3 -->
+          <figure class="polaroid-card reveal sm:-rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=15sgkrOFwFvYc2T5aFZHP5Lv5b8tckg3l&sz=w1000"
+                   alt="Risha smiling across the café table"
+                   data-caption="My favorite smile across the table"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              My favorite smile across the table
+            </figcaption>
+          </figure>
+
+          <!-- Photo 4 -->
+          <figure class="polaroid-card reveal sm:rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1revFG39mnOUBlpY-R-xdY_-yjb5Vi2Sh&sz=w1000"
+                   alt="Candid moment of Risha at the café"
+                   data-caption="Every little candid moment"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Every little candid moment
+            </figcaption>
+          </figure>
+
+          <!-- Photo 5 -->
+          <figure class="polaroid-card reveal sm:-rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1unBpus_yEQROYW25-yCQ7h7RjMMvJi5J&sz=w1000"
+                   alt="Risha mirror portrait"
+                   data-caption="Always effortlessly radiant"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Always effortlessly radiant
+            </figcaption>
+          </figure>
+
+          <!-- Photo 6 -->
+          <figure class="polaroid-card reveal sm:rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1c6lSAhDZ1twDdtlh1HiJSDQvH9PAP7o6&sz=w1000"
+                   alt="Risha smiling during golden hour"
+                   data-caption="Golden hour glow"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Golden hour glow
+            </figcaption>
+          </figure>
+
+          <!-- Photo 7 -->
+          <figure class="polaroid-card reveal sm:-rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1d7vvISbgujji5POWqLuW-8UydNR-Jgi0&sz=w1000"
+                   alt="Risha wearing a purple saree"
+                   data-caption="Graceful in purple"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Graceful in purple
+            </figcaption>
+          </figure>
+
+          <!-- Photo 8 -->
+          <figure class="polaroid-card reveal sm:rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1Uf4MZfgOIUgqpBybnTA9StjABSdqW2jx&sz=w1000"
+                   alt="Risha laughing with pink bougainvillea"
+                   data-caption="Happiness suits you best"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Happiness suits you best
+            </figcaption>
+          </figure>
+
+          <!-- Photo 9 -->
+          <figure class="polaroid-card reveal sm:-rotate-1 relative group">
+            <div class="overflow-hidden rounded-lg aspect-[3/4] bg-cream relative cursor-pointer"
+                 onclick="openLightboxFromCard(this)">
+              <img src="https://drive.google.com/thumbnail?id=1d7vvISbgujji5POWqLuW-8UydNR-Jgi0&sz=w1000"
+                   alt="Risha holding out pink flowers"
+                   data-caption="Flowers for my favorite person"
+                   loading="lazy"
+                   class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" />
+            </div>
+            <figcaption class="font-serif italic text-lg sm:text-xl text-plum text-center mt-3.5 px-1">
+              Flowers for my favorite person
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DEDICATED SONG SECTION -->
+    <section id="song" class="py-20 sm:py-28 px-5">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="bg-plum text-ivory rounded-[2rem] p-8 sm:p-12 md:p-14 shadow-2xl shadow-plum/30 relative overflow-hidden">
+          <!-- Soft Ambient Glows Inside Card -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-rosegold/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-soft font-medium">
+              <span>♪</span> A Song For You <span>♪</span>
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold mt-3 text-ivory">
+              My Recent Favorite Song &mdash; dedicated to you
+            </h2>
+            <p class="font-serif italic text-xl sm:text-2xl text-rosegold-light mt-3">
+              &ldquo;Risha unnai kaananumey&rdquo;
+            </p>
+            <p class="text-ivory/80 font-light text-sm sm:text-base mt-4 leading-relaxed">
+              This song has been on repeat for me lately, and every single time it plays, it instantly reminds me of you. Press play and feel how much you mean to me.
+            </p>
+          </div>
+
+          <!-- Vertical Framed YouTube Short Embed (aspect-ratio 9/16, max-width 340px, centered) -->
+          <div class="relative z-10 mx-auto w-full max-w-[340px]">
+            <div class="p-2 rounded-3xl bg-gradient-to-b from-gold/60 via-rosegold/50 to-gold/30 shadow-2xl">
+              <div class="aspect-short w-full rounded-2xl overflow-hidden bg-plum-dark">
+                <iframe
+                  src="https://www.youtube.com/embed/-zvEAPCqFaU"
+                  title="A Song For You - Risha"
+                  class="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+
+            <!-- Stylish Fallback / Direct Action Button -->
+            <div class="mt-6 text-center">
+              <a href="https://youtube.com/shorts/-zvEAPCqFaU?is=aQOwzN0ZTw3h30QP"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ivory text-plum font-medium text-sm shadow-lg hover:bg-gold-soft hover:text-plum-dark transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-plum" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Play on YouTube</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER / INTERACTIVE FIREWORKS WISH BUTTON -->
+    <footer class="py-20 sm:py-24 px-5 text-center">
+      <div class="max-w-2xl mx-auto space-y-6 reveal">
+        <div class="text-gold text-2xl tracking-[0.4em]">✦ ✧ ✦</div>
+        <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-plum leading-snug">
+          Here&rsquo;s to us, to 2027, and to forever.<br />
+          <span class="text-plum-light">Risha unnai kaananumey.</span>
+        </p>
+
+        <div class="pt-4">
+          <button
+            type="button"
+            onclick="launchGrandFireworks()"
+            class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-plum via-plum-light to-plum text-ivory font-medium text-sm sm:text-base shadow-xl shadow-plum/25 hover:shadow-2xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 border border-gold/40">
+            <span class="text-gold-soft text-lg group-hover:rotate-12 transition-transform">✨</span>
+            <span>Launch New Year Fireworks</span>
+            <span class="text-gold-soft text-lg group-hover:-rotate-12 transition-transform">🎆</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-plum/50 pt-8 tracking-widest uppercase">
+          With all my love, Fready &bull; Made for Risha &bull; 2027
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Click-to-Enlarge Lightbox Modal -->
+  <div id="lightbox"
+       class="fixed inset-0 z-50 bg-plum-dark/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none"
+       onclick="closeLightbox()">
+    <button
+      type="button"
+      aria-label="Close photo preview"
+      onclick="closeLightbox()"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-ivory/15 hover:bg-ivory/25 text-ivory flex items-center justify-center transition-colors text-2xl leading-none">
+      &times;
+    </button>
+    <div class="max-w-lg w-full bg-ivory p-3 sm:p-4 rounded-2xl shadow-2xl transform transition-transform"
+         onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl bg-cream" />
+      <p id="lightbox-caption" class="font-serif italic text-xl sm:text-2xl text-plum text-center mt-4 mb-1"></p>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts: Scroll Reveal, Lightbox & Canvas Sparkles/Fireworks -->
+  <script>
+    /* ---------- 1. Smooth Scroll Reveal Observer ---------- */
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    /* ---------- 2. Lightbox Modal Functions ---------- */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightboxFromCard(container) {
+      const img = container.querySelector('img');
+      if (img) {
+        openLightbox(img.src, img.dataset.caption || img.alt);
+      }
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ---------- 3. Floating Sparkles, Petals & Celebratory Fireworks Canvas ---------- */
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const palette = ['#D4AF37', '#F0D78C', '#C89B96', '#E6CCC9', '#8E445A', '#FAF6F0'];
+
+    const ambientParticles = Array.from({ length: 38 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.6 + 1,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: Math.random() * 0.45 + 0.15,
+      alpha: Math.random() * 0.45 + 0.2,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    const burstParticles = [];
+
+    function createFireworkBurst(x, y, count = 60) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 5.2 + 1.8;
+        burstParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6,
+          r: Math.random() * 3 + 1.5,
+          alpha: 1,
+          decay: Math.random() * 0.014 + 0.01,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          gravity: 0.065
+        });
+      }
+    }
+
+    function launchGrandFireworks() {
+      const bursts = 5;
+      for (let i = 0; i < bursts; i++) {
+        setTimeout(() => {
+          const x = width * (0.18 + Math.random() * 0.64);
+          const y = height * (0.18 + Math.random() * 0.45);
+          createFireworkBurst(x, y, 70);
+        }, i * 240);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      ambientParticles.forEach((p) => {
+        p.x += p.vx + Math.sin(p.phase) * 0.15;
+        p.y += p.vy;
+        p.phase += 0.02;
+
+        if (p.y > height + 10) {
+          p.y = -10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase * 1.5));
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.vx *= 0.985;
+        b.vy = b.vy * 0.985 + b.gravity;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.alpha -= b.decay;
+
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.fillStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); 
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('load', () => {
+      animate();
+      setTimeout(() => {
+        createFireworkBurst(width * 0.5, height * 0.3, 45);
+      }, 600);
+    });
+  </script>
+</body>
+</html>
